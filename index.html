@@ -95,8 +95,8 @@
           </div>
           <dl class="hero__stats">
             <div><dt>2+ tahun</dt><dd>pengalaman</dd></div>
-            <div><dt>6 project</dt><dd>end-to-end</dd></div>
-            <div><dt>3 demo</dt><dd>bisa dicoba</dd></div>
+            <div><dt>7 project</dt><dd>end-to-end</dd></div>
+            <div><dt>4 demo</dt><dd>bisa dicoba</dd></div>
           </dl>
         </div>
 
@@ -209,35 +209,35 @@
 
         <article class="project">
           <div class="project__media">
-            <img src="assets/img/cleaner-bot.webp" width="1600" height="1000" alt="Agentic Geophysics Data Cleaning Bot menampilkan hasil pembersihan well-log dan quality gate" loading="lazy" decoding="async">
+            <img src="assets/img/seis-picker.webp" width="1600" height="1000" alt="Antarmuka SeisPicker menampilkan waveform seismik sintetis dengan pick fase P dan S" loading="lazy" decoding="async">
             <span class="project__index">03</span>
           </div>
           <div class="project__body">
-            <p class="project__label">Agentic data quality</p>
-            <h3 class="project__title">Agentic Geophysics Data Cleaning Bot</h3>
-            <p class="project__summary">Agen empat tool membersihkan data well-log LAS dengan audit trail dan quality gate.</p>
+            <p class="project__label">Seismic phase picking</p>
+            <h3 class="project__title">SeisPicker</h3>
+            <p class="project__summary">Phase picker P/S otomatis untuk gempa Indonesia: pipeline FDSN, auto-QC, fine-tune PhaseNet, evaluasi LOMO, dan ONNX 1,1 MB di CPU.</p>
             <ul class="project__metrics">
-              <li>4 tool berurutan</li>
-              <li>R² 0,52 well-disjoint CV</li>
-              <li>Gate READY/REVIEW/REJECT</li>
+              <li>S +3,1 pp vs zero-shot</li>
+              <li>P setara zero-shot (R4)</li>
+              <li>ONNX 1,1 MB · CPU p95 60 ms</li>
             </ul>
             <ul class="project__tags">
-              <li>Python</li><li>Gradio</li><li>scikit-learn</li><li>RandomForest</li><li>Isolation Forest</li><li>HF Spaces</li>
+              <li>Python</li><li>PyTorch</li><li>SeisBench</li><li>ONNX</li><li>Gradio</li><li>HF Spaces</li><li>FastAPI</li><li>CI</li>
             </ul>
             <div class="project__actions">
-              <a class="project__link" href="https://huggingface.co/spaces/Kaido1/cleaner-ai-log" target="_blank" rel="noopener noreferrer">Buka demo <span aria-hidden="true">↗</span><span class="sr-only">(membuka tab baru)</span></a>
-              <span class="project__private">Repo privat</span>
+              <a class="project__link" href="https://huggingface.co/spaces/Kaido1/seis-picker-demo" target="_blank" rel="noopener noreferrer">Buka demo <span aria-hidden="true">↗</span><span class="sr-only">(membuka tab baru)</span></a>
+              <a class="project__link" href="https://github.com/Eidos110/seis_picker_b3" target="_blank" rel="noopener noreferrer">Lihat kode <span aria-hidden="true">↗</span><span class="sr-only">(membuka tab baru)</span></a>
             </div>
-            <p class="project__note">Demo HF — jika Space sedang tidur, klik Restart.</p>
+            <p class="project__note">Demo HF — jika Space sedang tidur, klik Restart. Data dan bobot privat; kode, laporan, dan test publik.</p>
             <details class="project__details">
               <summary>Ringkasan teknis</summary>
               <div class="project__details-body">
                 <h4>Masalah</h4>
-                <p>Data well-log LAS sering kotor, tidak konsisten, dan memakan waktu untuk dibersihkan manual.</p>
+                <p>Data YS/ZB tidak punya pick analis; arrival katalog adalah prediksi TauP dengan bias multi-detik. Dibutuhkan picker P/S yang terukur dan bisa diaudit.</p>
                 <h4>Pendekatan</h4>
-                <p>Agen empat tool: schema mapper, outlier detector, Gardner corrector, dan ML imputer, dengan audit trail serta quality gate.</p>
+                <p>Pipeline end-to-end: unduh waveform FDSN (YS + ZB), window 30 dtk @100 Hz, QC fisika + konsensus tiga model (PhaseNet, EQTransformer, GPD), fine-tune PhaseNet dengan split by-event, lalu ekspor ONNX dengan preprocessing tertanam.</p>
                 <h4>Hasil</h4>
-                <p>LAS bersih, report.json, audit.csv, plot before/after, dan gate READY/REVIEW/REJECT. Density imputer mencapai R² 0,52 pada well-disjoint CV.</p>
+                <p>B3 tidak mengalahkan zero-shot PhaseNet di P (F1@±0,2 0,750 vs 0,754; selisih di dalam CI ±6–7 pp) dan target P F1 ≥0,80 tidak tercapai — dilaporkan apa adanya. S naik +3,05 pp (0,784 vs 0,753). Bug urutan kanal ZNE/ENZ tertangkap parity check; 70 unit test; ONNX 1,1 MB, p95 60 ms di CPU. Gold LOMO = konsensus model (bukan pick analis), n=197.</p>
               </div>
             </details>
           </div>
@@ -287,6 +287,21 @@
               <li>Isolation Forest + Streamlit</li>
             </ul>
             <a class="mini-project__link" href="https://github.com/Eidos110/Dashboard-Simulation-Distribution" target="_blank" rel="noopener noreferrer">Lihat kode <span aria-hidden="true">↗</span><span class="sr-only">(membuka tab baru)</span></a>
+          </article>
+
+          <article class="mini-project">
+            <p class="mini-project__label">Agentic data quality</p>
+            <h3>Agentic Geophysics Data Cleaning Bot</h3>
+            <p class="mini-project__summary">Agen empat tool membersihkan data well-log LAS dengan audit trail dan quality gate.</p>
+            <ul class="mini-project__metrics">
+              <li>4 tool berurutan</li>
+              <li>R² 0,52 well-disjoint CV</li>
+              <li>Gate READY/REVIEW/REJECT</li>
+            </ul>
+            <div class="mini-project__actions">
+              <a class="mini-project__link" href="https://huggingface.co/spaces/Kaido1/cleaner-ai-log" target="_blank" rel="noopener noreferrer">Buka demo <span aria-hidden="true">↗</span><span class="sr-only">(membuka tab baru)</span></a>
+              <span class="project__private">Repo privat</span>
+            </div>
           </article>
         </div>
       </div>
@@ -421,7 +436,7 @@
   <footer class="site-footer">
     <div class="container site-footer__inner">
       <p>© 2026 Wanda Isnaldi · Aceh, Indonesia</p>
-      <p>Terakhir diperbarui November 2026</p>
+      <p>Terakhir diperbarui Desember 2026</p>
       <a href="#top">Kembali ke atas <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
