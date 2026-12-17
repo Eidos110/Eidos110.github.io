@@ -237,7 +237,7 @@
                 <h4>Pendekatan</h4>
                 <p>Pipeline end-to-end: unduh waveform FDSN (YS + ZB), window 30 dtk @100 Hz, QC fisika + konsensus tiga model (PhaseNet, EQTransformer, GPD), fine-tune PhaseNet dengan split by-event, lalu ekspor ONNX dengan preprocessing tertanam.</p>
                 <h4>Hasil</h4>
-                <p>B3 tidak mengalahkan zero-shot PhaseNet di P (F1@±0,2 0,750 vs 0,754; selisih di dalam CI ±6–7 pp) dan target P F1 ≥0,80 tidak tercapai — dilaporkan apa adanya. S naik +3,05 pp (0,784 vs 0,753). Bug urutan kanal ZNE/ENZ tertangkap parity check; 70 unit test; ONNX 1,1 MB, p95 60 ms di CPU. Gold LOMO = konsensus model (bukan pick analis), n=197.</p>
+                <p>B3 tidak mengalahkan zero-shot PhaseNet di P (F1@±0,2 0,750 vs 0,754; selisih di dalam CI ±6–7 pp) dan target P F1 minimal 0,80 tidak tercapai — dilaporkan apa adanya. S naik +3,05 pp (0,784 vs 0,753). Bug urutan kanal ZNE/ENZ tertangkap parity check; 70 unit test; ONNX 1,1 MB, p95 60 ms di CPU. Gold LOMO = konsensus model (bukan pick analis), n=197.</p>
               </div>
             </details>
           </div>
